@@ -27,7 +27,15 @@ jobs:
       - name: Install PyYAML
         run: python -m pip install --disable-pip-version-check pyyaml
       - name: Byte-compile tools, skills and tests
-        run: python -m py_compile tools/dsh_skills.py tools/build_lock.py tools/apply_notices.py tools/check_rebuild.py tools/auto_research.py skills/auto-research/scripts/auto_research.py tests/test_repo.py
+        run: python -m py_compile tools/dsh_skills.py tools/build_lock.py tools/apply_notices.py tools/check_rebuild.py tools/auto_research.py skills/auto-research/scripts/auto_research.py skills/academic-writing/scripts/manuscript_lint.py skills/paper-typesetting/scripts/preflight.py skills/literature-vault/scripts/lit_vault.py skills/ai-research/scripts/eval_stats.py tests/test_repo.py
+      - name: CLI help smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          python skills/academic-writing/scripts/manuscript_lint.py --help > /dev/null
+          python skills/paper-typesetting/scripts/preflight.py --help > /dev/null
+          python skills/literature-vault/scripts/lit_vault.py --help > /dev/null
+          python skills/ai-research/scripts/eval_stats.py --help > /dev/null
       - name: Validate lock file consistency
         run: python tools/build_lock.py --check
       - name: Validate license / provenance files (repo payloads)

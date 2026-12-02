@@ -15,7 +15,7 @@
 它把四类技能串起来，并用代码门禁强制证据：引用必须核验、claim 必须映射证据、
 审稿意见必须逐条回复、投稿清单必须勾完。详见 [auto-research.md](auto-research.md)。
 
-## 四条推荐流水线
+## 七条推荐流水线
 
 ### A. 英文顶会 / 顶刊投稿
 
@@ -80,6 +80,45 @@ deep-research  →  experiment-plan  →  （跑实验）→  analyze-results
 ```
 用 autoresearch 优化 train.py：Metric 是 val_bpb，Verify 是 5 分钟训练脚本，
 预算 20 轮；每轮只改一处，先 commit 再验证，结果写 autoresearch/ 目录。
+```
+
+### E. 文献仓库驱动（从读到写）
+
+```
+用 literature-vault 在 D:\research\lit-vault 建库，导入我 Zotero 导出的 refs.bib；
+给「RAG 评测」相关论文打 tag，把 inbox 里超过 30 天的条目列出来。
+
+把 lewis2020rag 标为 read，打开笔记文件；读完后我口述要点，你按 NOTE.md 的 8 问整理，
+数字必须标页码，不确定的标"不确定"。
+
+用 evidence 矩阵（MATRIX.md）比较 5 篇 RAG 论文在「幻觉降低」上的证据，
+标出冲突与缺口，再写成 related work 的两段。
+```
+
+### F. 写作与排版冲刺
+
+```
+用 academic-writing 对 paper/draft.md 做反向大纲：列出每段第一句与功能，
+指出哪些段落没有功能、哪些 claim 没有证据。
+
+跑 manuscript_lint.py 体检，逐条判断要不要改；把明显的 AI 腔和长句改掉，
+但保留所有数字、术语与引用键。
+
+用 paper-typesetting 把论文套进 NeurIPS 官方模板，编译通过后跑 preflight.py：
+页数 9 页、匿名模式；列出所有 FAIL/WARN 并给出修法。
+```
+
+### G. AI/LLM 实验与评测
+
+```
+用 ai-research 为这次 LoRA 微调写 RUN_MANIFEST：模型 revision、数据 sha256、
+LoRA rank/alpha、token 预算、5 个 seed、GPU 小时与成本。
+
+按 EVAL_PROTOCOL.md 冻结评测：3 个 prompt 模板、greedy 解码、dev 选 prompt、
+test 只评一次；用 eval_stats.py 对 ours vs baseline 做配对 bootstrap 与 McNemar。
+
+按读论文四问法审这篇 LLM 论文：claim、证据、替代解释、复现；
+列出红旗与需要补读的附录。
 ```
 
 ## 组合与边界

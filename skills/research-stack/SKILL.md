@@ -1,9 +1,9 @@
 ---
 name: research-stack
-description: 科研技能栈总入口：按任务路由到文献综述、实验计划、结果分析、论文写作、审稿返修、引用校验、图表、顶会模板等具体技能，并给出顶会投稿、中文期刊、系统综述四条推荐流水线。当用户要做科研（选题、读文献、做实验、写论文、润色、返修、查引用、投稿）但不确定该用哪个技能时，先加载本技能。
+description: 科研技能栈总入口：按任务路由到文献仓库、文献综述、实验计划、结果分析、论文写作、排版、审稿返修、引用校验、图表、顶会模板、科研思考与 AI 实验评测等具体技能，并给出顶会投稿、中文期刊、系统综述、全流程自主、指标迭代、文献仓库、投稿排版七条推荐流水线。当用户要做科研（选题、读文献、做实验、写论文、排版、润色、返修、查引用、投稿）但不确定该用哪个技能时，先加载本技能。
 metadata:
-  version: "0.1.0"
-  generated: "2026-11-23"
+  version: "0.2.0"
+  generated: "2026-12-02"
   source: "https://github.com/hhxpoint/research"
 ---
 
@@ -16,12 +16,17 @@ metadata:
 
 | 任务 | 首选技能 | 备注 |
 |---|---|---|
+| 建本地文献库 / 导入 BibTeX / 去重 / 证据矩阵 / 周报 | `literature-vault` | SQLite + 笔记 + `lit_vault.py`，离线 |
 | 找论文 / 读单篇 / related work / 文献速览 | `research-lit` | 检索与研究问题拆解 |
 | 系统综述 / PRISMA / 元分析 / 事实核查 | `deep-research` | ARS 13-agent 研究团队（8 模式） |
 | 系统综述的标题摘要筛选、PRISMA 计数、kappa | `sr-screener` | 需要已有 protocol / 候选文献库 |
+| 判断 idea 值不值得做 / 假设 / 因果 / 决策 / 红队 | `research-thinking` | 问题框架、论证、kill criteria |
 | 把 idea 变成实验计划：消融矩阵、算力预算、运行顺序 | `experiment-plan` | claim-driven |
+| AI/LLM 实验设计、评测协议、统计检验、复现 | `ai-research` | 含 `eval_stats.py`（bootstrap/McNemar） |
 | 实验结果统计、对比表、趋势与下一步实验 | `analyze-results` | 先有 results 文件 |
 | 英文论文成稿 / 分节起草 / 修订 / 摘要 / 格式转换 | `academic-paper` | 11 模式，含 citation-check 与 rebuttal-audit |
+| 论文语言/结构/摘要/引言/返修信/中英润色 | `academic-writing` | 顶刊写作手艺 + `manuscript_lint.py` |
+| LaTeX/Typst/Word 排版 / 模板 / 投稿前格式检查 | `paper-typesetting` | 含 `preflight.py` 与可编译脚手架 |
 | 预投稿审稿 / 模拟审稿意见 / 审稿人培训 | `academic-paper-reviewer` | 5 席位评审面板 |
 | 从 0 到投稿的全流程（10 阶段 + 诚信闸门） | `academic-pipeline` | 编排前四个技能 |
 | 中文写作 / 润色 / 中文返修信 | `research-writing-skill` | 保留公式、术语、数字 |
@@ -60,6 +65,20 @@ metadata:
 
 ### E. 可度量的迭代优化（实验/代码/内容）
 `autoresearch`：明确 `Metric:` 与 `Verify:` → 一次只改一处 → 先 commit 再验证 → keep/revert → TSV 记账。
+
+### F. 文献仓库驱动的课题（从读到写）
+1. `literature-vault` 建库 → `import-bib` 导入已有文献 → 设定状态与标签
+2. `research-lit` 补充检索 → 新论文入库 → 筛选/精读，笔记写满 8 问
+3. `research-thinking` 做缺口分析与假设 → `experiment-plan` 出实验矩阵
+4. 结果回来后 `literature-vault` 更新证据矩阵 → `academic-writing` 写 related work
+5. 每周 `digest` + `lint` 维护仓库；写作引用从 vault 导出 `.bib`
+
+### G. 从草稿到投稿的写作/排版冲刺
+1. `academic-writing` 反向大纲 → 结构轮 → 证据轮
+2. `paper-typesetting` 套官方模板 → 编译通过 → 图表版式
+3. `manuscript_lint.py` 语言体检 → 人工逐条判断修改
+4. `citation-management` 校验引用 → `preflight.py` 格式体检
+5. `academic-paper-reviewer` 预审 → `academic-writing` 返修 → 再次 preflight
 
 ## 3. DSH 使用注意
 

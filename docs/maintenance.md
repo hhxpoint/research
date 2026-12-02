@@ -53,9 +53,11 @@
    - 自有内容用 `local` source（MIT）；
    - 第三方内容加对应的 `SOURCES` 条目并在 `THIRD-PARTY.md` 记录。
 3. 把技能名加入需要的 preset（`PRESETS`）。
-4. `python tools/build_lock.py --from-installed` 重新生成锁文件（普通技能直接从仓库 `skills/` 读取；
+4. `python tools/apply_notices.py --write` 生成或刷新该技能的 `NOTICE.md` / `LICENSE.txt` / `DSH-PORT.md`；
+   这些文件是 payload 的一部分，必须在重建锁之前就位。
+5. `python tools/build_lock.py --from-installed` 重新生成锁文件（普通技能直接从仓库 `skills/` 读取；
    只有 ARS 的 tar 技能需要已安装在 `$DSH_HOME/skills`，因为需要重建归档）。
-5. 跑一遍 `selftest`、`apply_notices --check` 与测试，提交。
+6. 跑一遍 `selftest`、`build_lock --check`、`apply_notices --check` 与测试，提交。
 
 ## 本地完整验证
 

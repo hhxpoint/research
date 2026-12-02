@@ -10,15 +10,20 @@
       "academic-paper",
       "academic-paper-reviewer",
       "academic-pipeline",
+      "academic-writing",
+      "ai-research",
       "analyze-results",
       "auto-research",
       "autoresearch",
       "citation-management",
       "deep-research",
       "experiment-plan",
+      "literature-vault",
+      "paper-typesetting",
       "research-craft",
       "research-lit",
       "research-stack",
+      "research-thinking",
       "research-writing-skill",
       "scientific-visualization",
       "scientific-writing",
@@ -32,7 +37,23 @@
       "research-lit",
       "scientific-writing",
       "citation-management",
-      "research-writing-skill"
+      "research-writing-skill",
+      "literature-vault",
+      "research-thinking"
+    ],
+    "research": [
+      "research-stack",
+      "research-thinking",
+      "literature-vault",
+      "research-lit",
+      "experiment-plan",
+      "analyze-results",
+      "research-craft",
+      "ai-research",
+      "academic-writing",
+      "paper-typesetting",
+      "citation-management",
+      "scientific-visualization"
     ],
     "writing": [
       "research-stack",
@@ -43,7 +64,9 @@
       "research-writing-skill",
       "citation-management",
       "scientific-visualization",
-      "venue-templates"
+      "venue-templates",
+      "academic-writing",
+      "paper-typesetting"
     ]
   },
   "repo": "https://github.com/hhxpoint/research",
@@ -3060,6 +3083,146 @@
       "source": "ars"
     },
     {
+      "category": "paper-writing",
+      "description": "顶级科研写作手册：从故事脊柱、标题摘要、引言漏斗、方法与结果、讨论与局限，到句子级清晰度、中英文风格与审稿回复。附带可离线运行的 manuscript_lint.py，检查 AI 腔、长句、未定义缩写与空泛措辞。当用户要写或改论文、摘要、引言、related work、返修信、学术邮件，或需要对中英文稿件做语言与论证层面的体检时加载。",
+      "files": [
+        {
+          "bytes": 425,
+          "path": "DSH-PORT.md",
+          "sha256": "0ab50154a8df566a5f265745e77dd36c8df9334bdce24ca19e80a4bf501d7567"
+        },
+        {
+          "bytes": 1065,
+          "path": "LICENSE.txt",
+          "sha256": "c205e76936f9c041c61753fa9a0672ae8a3bdf622d30193f36a96e8a9c3d71ae"
+        },
+        {
+          "bytes": 469,
+          "path": "NOTICE.md",
+          "sha256": "979a248278f3b6cbdc55ec694c5cf9f609078b2817c58f59066d1a14b3e5ece3"
+        },
+        {
+          "bytes": 9971,
+          "path": "SKILL.md",
+          "sha256": "45f9a2ff88b6c9b2b9f28ff513b1111d8c77ba1644de41b753f5bb5895debc30"
+        },
+        {
+          "bytes": 5906,
+          "path": "references/chinese-academic.md",
+          "sha256": "9d6de5bd67899a3a693b315545ed32ed2b13ea1a2bde7d528edd33ee5881ab4c"
+        },
+        {
+          "bytes": 5480,
+          "path": "references/revision.md",
+          "sha256": "c69176fb09a2b26ea7c65cada186abf20447089ca0e9f2d4f3705dacc4f91b95"
+        },
+        {
+          "bytes": 7352,
+          "path": "references/sentence-craft.md",
+          "sha256": "5aac51ed2d2ebb703657624cbd4db6a780917816042f8b4408938b677b379091"
+        },
+        {
+          "bytes": 7993,
+          "path": "references/structure.md",
+          "sha256": "91006fedd09e17d723f0b951e347826b428b17bf8499cf5e7fd7901017204feb"
+        },
+        {
+          "bytes": 14006,
+          "path": "scripts/manuscript_lint.py",
+          "sha256": "564bdb0b9ca0b8631f3b55b3e3a1f70415cbd472acede7f79831d3a8ee165491"
+        },
+        {
+          "bytes": 1700,
+          "path": "templates/paper-outline.md",
+          "sha256": "f5323a10ee229209dc00881feb8e32a93f1771c19a682de8c319f3c4b164cdf2"
+        },
+        {
+          "bytes": 1031,
+          "path": "templates/rebuttal.md",
+          "sha256": "f8b7a860a1f57c913326da3e766afbe888a3e1ac43a56da2cdd1843d84bd319d"
+        }
+      ],
+      "license": "MIT",
+      "mode": "copy",
+      "name": "academic-writing",
+      "source": "local"
+    },
+    {
+      "category": "ai-research",
+      "description": "AI/ML 研究专项：LLM 实验设计、评测协议、基准污染与 LLM-as-judge 偏差、统计显著性与成本核算、复现与 artifact、AI 论文精读。附带离线 eval_stats.py，做 bootstrap 置信区间、配对比较与 McNemar 检验。当用户做模型训练/评测、设计 AI 实验、比较 LLM 结果、复现论文或审阅 AI 论文时加载。",
+      "files": [
+        {
+          "bytes": 415,
+          "path": "DSH-PORT.md",
+          "sha256": "9de4ed04330359804b1657661627456834c60c071603500cb59b01be6c28027d"
+        },
+        {
+          "bytes": 1065,
+          "path": "LICENSE.txt",
+          "sha256": "c205e76936f9c041c61753fa9a0672ae8a3bdf622d30193f36a96e8a9c3d71ae"
+        },
+        {
+          "bytes": 464,
+          "path": "NOTICE.md",
+          "sha256": "0e0f2300aa0f9306bdca393c04b32233bb83bb1a5dca5e15b16db16104f16ed2"
+        },
+        {
+          "bytes": 6863,
+          "path": "SKILL.md",
+          "sha256": "6d32900b192e5290bb1dab1259d7fe41cd241dc67e2966734ae1c6bd2813959b"
+        },
+        {
+          "bytes": 3734,
+          "path": "references/evaluation.md",
+          "sha256": "9fafda902c74bdf495c4ca6aff93f32cafe66d5d6147fd1d74480384e165528e"
+        },
+        {
+          "bytes": 3877,
+          "path": "references/experiments.md",
+          "sha256": "492a285c6f88658354970e93be678ddddc5fea38441579ba856ba60e3b77e184"
+        },
+        {
+          "bytes": 4198,
+          "path": "references/llm-eval.md",
+          "sha256": "c3244c8772a8238ec10d33ebe696c7d20c84e020d628f5e0760c80a0eb23527b"
+        },
+        {
+          "bytes": 4050,
+          "path": "references/reading-ai-papers.md",
+          "sha256": "379842c80cdcc931385247822eca34afe8edbcd99f1bc06a8e61f599c2cf49ab"
+        },
+        {
+          "bytes": 3727,
+          "path": "references/reproducibility.md",
+          "sha256": "247b25708f0b031f955574430079e2fe50952d87426700bd2567e9546ac6e2c3"
+        },
+        {
+          "bytes": 10432,
+          "path": "scripts/eval_stats.py",
+          "sha256": "4df60b27723195f078ba4b8b2bea51b2f5b8b3b07a2c4e3c01e739d756daf06f"
+        },
+        {
+          "bytes": 1755,
+          "path": "templates/EVAL_PROTOCOL.md",
+          "sha256": "aac5e7e0af94aa7dee19395f01dc016e6d119b7bb3fea904a372d128dc7ffa28"
+        },
+        {
+          "bytes": 1236,
+          "path": "templates/MODEL_CARD.md",
+          "sha256": "28b6f9ebfd2d36d4c7cbcf5350582c0715685973ab9f14c4f5a43bccf13f5ceb"
+        },
+        {
+          "bytes": 1046,
+          "path": "templates/RUN_MANIFEST.json",
+          "sha256": "a237fb77854cfc66108e8dc22b242def3d0c11b863a1ae1d5c54e7de174136ca"
+        }
+      ],
+      "license": "MIT",
+      "mode": "copy",
+      "name": "ai-research",
+      "source": "local"
+    },
+    {
       "category": "experiments",
       "description": "Analyze ML experiment results, compute statistics, generate comparison tables and insights. Use when user says \"analyze results\", \"compare\", or needs to interpret experimental data.",
       "files": [
@@ -4525,6 +4688,166 @@
       "source": "aris"
     },
     {
+      "category": "literature",
+      "description": "本地文献大仓库：用 SQLite + BibTeX + 结构化阅读笔记管理成百上千篇论文，支持导入、去重、检索、状态流转、标签、引用导出、证据矩阵、周报与体检。附带离线 lit_vault.py。当用户要建文献库、整理 Zotero/BibTeX、做 related work 证据表、追踪阅读进度、批量检索本地笔记或生成综述素材时加载。",
+      "files": [
+        {
+          "bytes": 425,
+          "path": "DSH-PORT.md",
+          "sha256": "8dc81677dc2ed634f8704d82ca33de755aefc1d908521cd2d64ece18f9cf331c"
+        },
+        {
+          "bytes": 1065,
+          "path": "LICENSE.txt",
+          "sha256": "c205e76936f9c041c61753fa9a0672ae8a3bdf622d30193f36a96e8a9c3d71ae"
+        },
+        {
+          "bytes": 469,
+          "path": "NOTICE.md",
+          "sha256": "4a4c0ae6e0678e8a8586bb42b038f016918bb8c16ab4ce07671fb6fa1b497e07"
+        },
+        {
+          "bytes": 7979,
+          "path": "SKILL.md",
+          "sha256": "c310783518f75182ea0facf02a2eab2fdf82a9d661c36475fb9acd864c734f66"
+        },
+        {
+          "bytes": 3690,
+          "path": "references/hygiene.md",
+          "sha256": "4353c95401e37b036ee79d363c58ddd821e4249c9b3db3d81045ccbe43f6ea32"
+        },
+        {
+          "bytes": 3466,
+          "path": "references/retrieval.md",
+          "sha256": "af8e5581afe2e1d58405ce6fc2e43c52572ed7c11ac980e747212016727ab175"
+        },
+        {
+          "bytes": 3854,
+          "path": "references/synthesis.md",
+          "sha256": "fc51b9cc927a124302e348044def7990411942262f16a4867e1074bc5a6b20e2"
+        },
+        {
+          "bytes": 3661,
+          "path": "references/workflow.md",
+          "sha256": "6ef3dccb84ed01ad86510c329705de44d146e6f726aae3c54a4df9c803100390"
+        },
+        {
+          "bytes": 44697,
+          "path": "scripts/lit_vault.py",
+          "sha256": "cede92a649617742b31697173a7f1652ed6d1925cfb1950a4bcd8afc535be9c2"
+        },
+        {
+          "bytes": 1032,
+          "path": "templates/MATRIX.md",
+          "sha256": "32048e87598d78ba577fbb754f6cf0c458e0e96931fd2b4b619669273b565050"
+        },
+        {
+          "bytes": 1284,
+          "path": "templates/NOTE.md",
+          "sha256": "4de2a3734689c86782ac9add5b8bcedd5b889e29969fd564fa078c309426e373"
+        },
+        {
+          "bytes": 1005,
+          "path": "templates/SYNTHESIS.md",
+          "sha256": "201e504f1d579ee762462f8d4100afabad289d8b91e0404a8461448223ef2ed5"
+        }
+      ],
+      "license": "MIT",
+      "mode": "copy",
+      "name": "literature-vault",
+      "source": "local"
+    },
+    {
+      "category": "typesetting",
+      "description": "论文排版与投稿前检查：LaTeX/Typst/Word/PDF 模板落地、中英文排版、图表版式、页数与匿名合规、字体嵌入与 PDF 元数据。附带离线 preflight.py 检查缺失引用、未定义标签、图片路径、LaTeX 日志与 PDF 信息。当用户要排版论文、套用会议模板、处理 LaTeX 报错、做 camera-ready、检查中文期刊格式或投稿前做格式体检时加载。",
+      "files": [
+        {
+          "bytes": 427,
+          "path": "DSH-PORT.md",
+          "sha256": "f0787ba7e27ef8a010a3f2e7bdca2d63e46120931472ceefd01237b83cc05694"
+        },
+        {
+          "bytes": 1065,
+          "path": "LICENSE.txt",
+          "sha256": "c205e76936f9c041c61753fa9a0672ae8a3bdf622d30193f36a96e8a9c3d71ae"
+        },
+        {
+          "bytes": 470,
+          "path": "NOTICE.md",
+          "sha256": "9acf0062caa0ac2b1ac470fb48c1e8587538d99d6ccdbbb7a1da8fef88ad2ec6"
+        },
+        {
+          "bytes": 7942,
+          "path": "SKILL.md",
+          "sha256": "6d417582dafd01bcfd27e1101ce9ef0508b4ddbad53a338f43d10b627fabdf43"
+        },
+        {
+          "bytes": 214,
+          "path": "assets/latex-starter/latexmkrc",
+          "sha256": "80bf2d64ff5438c6cd50464b0adb4d3be0361f7de5f5436cfe22496b5f71a229"
+        },
+        {
+          "bytes": 3135,
+          "path": "assets/latex-starter/main.tex",
+          "sha256": "5050efd705aa9aa13812b49f4e494b22fd66b8bf8b66422fa29813a734418f14"
+        },
+        {
+          "bytes": 287,
+          "path": "assets/latex-starter/refs.bib",
+          "sha256": "25aebee61681849b72728428e3932a18ba4a29f35f7419096b017d3bea16efa3"
+        },
+        {
+          "bytes": 1907,
+          "path": "assets/typst-starter/paper.typ",
+          "sha256": "66fb978279de155e19e64a5da1f4dba086486df84eeee68d347c9d06c4506c67"
+        },
+        {
+          "bytes": 287,
+          "path": "assets/typst-starter/refs.bib",
+          "sha256": "25aebee61681849b72728428e3932a18ba4a29f35f7419096b017d3bea16efa3"
+        },
+        {
+          "bytes": 4092,
+          "path": "references/chinese-typesetting.md",
+          "sha256": "95c91596d956ad6ab20df690b430a8aebf25f75ede73cab5e3e47b1b6c22fc05"
+        },
+        {
+          "bytes": 5209,
+          "path": "references/latex.md",
+          "sha256": "ef26fdfe898554ec6faeee57d423250dbeb343ec862dd0c56c3cf34b8905bca6"
+        },
+        {
+          "bytes": 3115,
+          "path": "references/preflight.md",
+          "sha256": "8b4da84d30306a5a7338335ba251c010fc63d997d4df7f7453c15ad9261bff5f"
+        },
+        {
+          "bytes": 4052,
+          "path": "references/tables-figures.md",
+          "sha256": "92ae8e1054588ed56d283f4dcdc934d0e81b522aeaf0de2b3ad6b4ff578d2897"
+        },
+        {
+          "bytes": 3475,
+          "path": "references/typst.md",
+          "sha256": "339c8200b51133bb59fde8b16320f42edb8a70bbcb8e3a1b3f7ba63a3fe16f9c"
+        },
+        {
+          "bytes": 3576,
+          "path": "references/word-pdf.md",
+          "sha256": "5d15211df40ae7624c067ed96cf6d9540c7d8070ea427bfd9a65f38815dae8e2"
+        },
+        {
+          "bytes": 22529,
+          "path": "scripts/preflight.py",
+          "sha256": "6749cb556c466de42f92b2f77427ff1289ed3895cdf895dcfe05fb03442909ff"
+        }
+      ],
+      "license": "MIT",
+      "mode": "copy",
+      "name": "paper-typesetting",
+      "source": "local"
+    },
+    {
       "category": "methodology",
       "description": "科研手艺总纲：从高星科研技能/方法论中提炼的硬规则与检查表，覆盖作图、写作、实验设计、实验观察、现象理解五个环节。当用户要做图、写/改论文、设计或复盘实验、观察训练/评测过程、解释结果与机制，或需要\"这个结论站不站得住\"的质量判断时加载；按任务读取对应 references。",
       "files": [
@@ -4611,7 +4934,7 @@
     },
     {
       "category": "meta",
-      "description": "科研技能栈总入口：按任务路由到文献综述、实验计划、结果分析、论文写作、审稿返修、引用校验、图表、顶会模板等具体技能，并给出顶会投稿、中文期刊、系统综述四条推荐流水线。当用户要做科研（选题、读文献、做实验、写论文、润色、返修、查引用、投稿）但不确定该用哪个技能时，先加载本技能。",
+      "description": "科研技能栈总入口：按任务路由到文献仓库、文献综述、实验计划、结果分析、论文写作、排版、审稿返修、引用校验、图表、顶会模板、科研思考与 AI 实验评测等具体技能，并给出顶会投稿、中文期刊、系统综述、全流程自主、指标迭代、文献仓库、投稿排版七条推荐流水线。当用户要做科研（选题、读文献、做实验、写论文、排版、润色、返修、查引用、投稿）但不确定该用哪个技能时，先加载本技能。",
       "files": [
         {
           "bytes": 420,
@@ -4629,14 +4952,74 @@
           "sha256": "331c6f25c8c4ba145a79e912397cd270d95ccf742906a2149bef202ceec76340"
         },
         {
-          "bytes": 5600,
+          "bytes": 7278,
           "path": "SKILL.md",
-          "sha256": "770fed48dccfb2bd03d92de0e51910e49f079fd714f9739b3645f3ea432c049c"
+          "sha256": "0b4e0597f75a5cde6985c192e72cc5a0b9dc57af9928d3b497a63e1f59024ca4"
         }
       ],
       "license": "MIT",
       "mode": "copy",
       "name": "research-stack",
+      "source": "local"
+    },
+    {
+      "category": "methodology",
+      "description": "科研思考方法论：问题定义与选题品味、可证伪假设、论证结构、因果推断、决策与终止条件、对抗性自查，以及 AI/LLM 研究中的推理陷阱。当用户要判断一个 idea 值不值得做、把模糊想法变成可检验假设、审查论文论证、解释因果还是相关、做实验取舍或红队自己的结论时加载。",
+      "files": [
+        {
+          "bytes": 427,
+          "path": "DSH-PORT.md",
+          "sha256": "776bf32424734b318c989fb581c3f05624657282a13ebd09259f96db735063ef"
+        },
+        {
+          "bytes": 1065,
+          "path": "LICENSE.txt",
+          "sha256": "c205e76936f9c041c61753fa9a0672ae8a3bdf622d30193f36a96e8a9c3d71ae"
+        },
+        {
+          "bytes": 470,
+          "path": "NOTICE.md",
+          "sha256": "e0a138c83a157e3311350c1ce59f27bb16739348bf9d682eac790736e538446f"
+        },
+        {
+          "bytes": 7421,
+          "path": "SKILL.md",
+          "sha256": "b2baa7efed75e42039dffb6fa2d741a446e8491efaec8601167a75743db8d288"
+        },
+        {
+          "bytes": 4584,
+          "path": "references/ai-reasoning.md",
+          "sha256": "a92854c367fc5cf7dd0d6ad31a82a78ccffc737620fa43483c1a6117f08bb7d2"
+        },
+        {
+          "bytes": 4371,
+          "path": "references/argumentation.md",
+          "sha256": "3a06f09cd5325105c435578e2c2d8e2366656c411a04a6885e766f2634a4a275"
+        },
+        {
+          "bytes": 4245,
+          "path": "references/causal-inference.md",
+          "sha256": "0e7b11b812c9503a395493beb44f655e0de5193c1bf1b4d0139dcf234a793d70"
+        },
+        {
+          "bytes": 4024,
+          "path": "references/decisions.md",
+          "sha256": "f0cc79badecdf57a650a30be1b31d8065ce2adabff1723a52e1c956b6f20e0bb"
+        },
+        {
+          "bytes": 4227,
+          "path": "references/hypotheses.md",
+          "sha256": "1a1b913291436157ca6a47bce51ed1d3d8daeb69bdd4e8407357dbd651eeb608"
+        },
+        {
+          "bytes": 4106,
+          "path": "references/problem-framing.md",
+          "sha256": "88bcf3986a5bd1e85bef80ec6b1344a8bb6327df018e9db88e8904ded5dd1fca"
+        }
+      ],
+      "license": "MIT",
+      "mode": "copy",
+      "name": "research-thinking",
       "source": "local"
     },
     {

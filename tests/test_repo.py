@@ -8,6 +8,7 @@ No network access is required.
 from __future__ import annotations
 
 import importlib.util
+import csv
 import json
 import os
 import re
@@ -64,14 +65,16 @@ class TestRepoContent(unittest.TestCase):
     def test_lock_schema_and_sources(self) -> None:
         lock = json.loads(LOCK.read_text(encoding="utf-8"))
         self.assertEqual(lock["schemaVersion"], 1)
-        self.assertEqual(len(lock["skills"]), 17)
+        self.assertEqual(len(lock["skills"]), 22)
         names = {s["name"] for s in lock["skills"]}
-        for expected in ("research-stack", "auto-research", "research-craft", "academic-paper", "autoresearch", "venue-templates"):
+        for expected in ("research-stack", "auto-research", "research-craft", "academic-paper",
+                         "autoresearch", "venue-templates", "academic-writing", "paper-typesetting",
+                         "research-thinking", "literature-vault", "ai-research"):
             self.assertIn(expected, names)
-        for preset in ("minimal", "writing", "full"):
+        for preset in ("minimal", "writing", "research", "full"):
             self.assertIn(preset, lock["presets"])
             self.assertTrue(set(lock["presets"][preset]) <= names, preset)
-        self.assertEqual(len(lock["presets"]["full"]), 17)
+        self.assertEqual(len(lock["presets"]["full"]), 22)
         for sid, source in lock["sources"].items():
             self.assertIn("license", source, sid)
             self.assertIn("repo", source, sid)
@@ -172,10 +175,71 @@ class TestRepoContent(unittest.TestCase):
             for needle in needles:
                 self.assertIn(needle, text, f"{fname}: {needle}")
 
+    def test_research_suite_content(self) -> None:
+        expected = {
+            "academic-writing": (
+                ["references/structure.md", "references/sentence-craft.md",
+                 "references/revision.md", "references/chinese-academic.md"],
+                ["故事脊柱", "摘要", "AI 腔"],
+            ),
+            "paper-typesetting": (
+                ["references/latex.md", "references/typst.md", "references/word-pdf.md",
+                 "references/chinese-typesetting.md", "references/tables-figures.md",
+                 "references/preflight.md", "assets/latex-starter/main.tex",
+                 "assets/typst-starter/paper.typ"],
+                ["preflight", "三线表", "GB/T 7714"],
+            ),
+            "research-thinking": (
+                ["references/problem-framing.md", "references/hypotheses.md",
+                 "references/argumentation.md", "references/causal-inference.md",
+                 "references/decisions.md", "references/ai-reasoning.md"],
+                ["warrant", "因果", "kill criteria"],
+            ),
+            "literature-vault": (
+                ["references/workflow.md", "references/retrieval.md",
+                 "references/synthesis.md", "references/hygiene.md",
+                 "templates/NOTE.md", "templates/SYNTHESIS.md", "templates/MATRIX.md"],
+                ["证据矩阵", "状态", "BibTeX"],
+            ),
+            "ai-research": (
+                ["references/experiments.md", "references/evaluation.md",
+                 "references/llm-eval.md", "references/reproducibility.md",
+                 "references/reading-ai-papers.md", "templates/RUN_MANIFEST.json",
+                 "templates/EVAL_PROTOCOL.md", "templates/MODEL_CARD.md"],
+                ["污染", "McNemar", "复现"],
+            ),
+        }
+        for name, (files, needles) in expected.items():
+            meta = MOD.validate_skill_dir(REPO / "skills" / name, name)
+            self.assertTrue(meta["description"].strip(), name)
+            for rel in files:
+                path = REPO / "skills" / name / rel
+                self.assertTrue(path.is_file(), f"{name}: {rel}")
+                self.assertGreater(len(path.read_text(encoding="utf-8").splitlines()), 20,
+                                   f"{name}: {rel} too short")
+            joined = "\n".join((REPO / "skills" / name / rel).read_text(encoding="utf-8")
+                               for rel in files if rel.endswith(".md"))
+            for needle in needles:
+                self.assertIn(needle, joined, f"{name}: {needle}")
+        for script in (
+            "academic-writing/scripts/manuscript_lint.py",
+            "paper-typesetting/scripts/preflight.py",
+            "literature-vault/scripts/lit_vault.py",
+            "ai-research/scripts/eval_stats.py",
+        ):
+            self.assertTrue((REPO / "skills" / script).is_file(), script)
+
+    def test_research_preset_covers_suite(self) -> None:
+        lock = json.loads(LOCK.read_text(encoding="utf-8"))
+        preset = set(lock["presets"]["research"])
+        for name in ("research-thinking", "literature-vault", "ai-research",
+                     "academic-writing", "paper-typesetting"):
+            self.assertIn(name, preset)
+
     def test_research_stack_skill(self) -> None:
         meta = MOD.validate_skill_dir(REPO / "skills" / "research-stack", "research-stack")
         self.assertTrue(meta["description"].strip())
-        self.assertIn("四条", meta["description"])
+        self.assertIn("七条", meta["description"])
 
 
 class TestArchiveSafety(unittest.TestCase):
@@ -288,13 +352,13 @@ class TestInstaller(unittest.TestCase):
     def test_install_full_and_verify(self) -> None:
         self._install("--mode", "full", "--no-backup")
         installed = sorted(p.name for p in self._skills().iterdir() if p.is_dir())
-        self.assertEqual(len(installed), 17)
+        self.assertEqual(len(installed), 22)
         self.assertIn("academic-paper", installed)
         self.assertIn("research-stack", installed)
         run("verify", "--require-all", dsh_home=self.home)
         proc = run("list", "--json", dsh_home=self.home)
         report = json.loads(proc.stdout)
-        self.assertEqual(len(report["skills"]), 17)
+        self.assertEqual(len(report["skills"]), 22)
         self.assertTrue(all(s["status"] == "ok" for s in report["skills"]))
 
     def test_installed_copies_carry_licenses(self) -> None:
@@ -496,6 +560,221 @@ class TestBuildLock(unittest.TestCase):
             self.assertNotEqual(proc.returncode, 0)
             self.assertEqual(tar.read_bytes(), tar_before, "archive must not be partially rewritten")
             self.assertEqual(lock.read_bytes(), lock_before, "lock must not be partially rewritten")
+
+
+LINT = REPO / "skills" / "academic-writing" / "scripts" / "manuscript_lint.py"
+PREFLIGHT = REPO / "skills" / "paper-typesetting" / "scripts" / "preflight.py"
+VAULT = REPO / "skills" / "literature-vault" / "scripts" / "lit_vault.py"
+EVAL = REPO / "skills" / "ai-research" / "scripts" / "eval_stats.py"
+
+
+def pyrun(script: Path, *args: str, check: bool = False) -> subprocess.CompletedProcess:
+    return run_cmd([sys.executable, str(script), *args], check=check)
+
+
+class TestManuscriptLint(unittest.TestCase):
+    def test_detects_slop_long_sentences_and_zh_patterns(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "draft.md"
+            long_sentence = " ".join(["word"] * 40) + "."
+            path.write_text(
+                "We delve into the problem.\n\n"
+                + long_sentence + "\n\n"
+                "随着人工智能技术的快速发展，众所周知，这个方法很好。\n\n"
+                "Large language models (LLMs) are useful.\n",
+                encoding="utf-8",
+            )
+            proc = pyrun(LINT, str(path), "--json")
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            report = json.loads(proc.stdout)
+            rules = {f["rule"] for f in report["files"][0]["findings"]}
+            self.assertIn("ai-slop", rules)
+            self.assertIn("long-sentence", rules)
+            self.assertIn("ai-slop-zh", rules)
+            strict = pyrun(LINT, str(path), "--strict")
+            self.assertEqual(strict.returncode, 1)
+
+    def test_clean_document_has_no_findings(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "clean.md"
+            path.write_text("We evaluate the method on three datasets. Results are reported with 95% CI.\n",
+                            encoding="utf-8")
+            proc = pyrun(LINT, str(path), "--json")
+            self.assertEqual(proc.returncode, 0)
+            report = json.loads(proc.stdout)
+            self.assertEqual(report["files"][0]["findings"], [])
+
+
+class TestPreflight(unittest.TestCase):
+    def test_starter_template_has_no_failures(self) -> None:
+        starter = REPO / "skills" / "paper-typesetting" / "assets" / "latex-starter"
+        proc = pyrun(PREFLIGHT, str(starter), "--main", "main.tex", "--max-pages", "9")
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("FAIL=0", proc.stdout)
+
+    def test_broken_project_reports_hard_errors(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "main.tex").write_text(
+                "\\documentclass{article}\n"
+                "\\author{Alice}\n"
+                "\\begin{document}\n"
+                "\\cite{ghost}\n"
+                "See \\ref{fig:nope}.\n"
+                "\\includegraphics{missing.pdf}\n"
+                "\\input{missing-section}\n"
+                "\\label{dup}\\label{dup}\n"
+                "TODO fix this\n"
+                "\\cite{real}\n"
+                "\\end{document}\n",
+                encoding="utf-8",
+            )
+            (root / "refs.bib").write_text(
+                "@article{real, title={T}, author={A}, year={2024}}\n"
+                "@article{real, title={T2}, author={B}, year={2024}}\n",
+                encoding="utf-8",
+            )
+            proc = pyrun(PREFLIGHT, str(root), "--main", "main.tex", "--anonymous", "--json")
+            self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+            report = json.loads(proc.stdout)
+            codes = {f["code"] for f in report["findings"]}
+            for code in ("missing-citation", "undefined-reference", "missing-figure",
+                         "missing-input", "duplicate-label", "todo-marker", "author-in-source",
+                         "duplicate-bib-key"):
+                self.assertIn(code, codes)
+
+
+class TestLiteratureVault(unittest.TestCase):
+    def test_end_to_end_workflow(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="vault-test-") as td:
+            root = Path(td)
+            vault = root / "vault"
+            self.assertEqual(pyrun(VAULT, "init", str(vault), check=True).returncode, 0)
+            bib = root / "refs.bib"
+            bib.write_text(
+                "@article{lewis2020rag,\n"
+                "  author={Lewis, Patrick and Perez, Ethan},\n"
+                "  title={Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks},\n"
+                "  journal={NeurIPS}, year={2020}, doi={10.48550/arXiv.2005.11401}\n"
+                "}\n"
+                "@inproceedings{vaswani2017attention,\n"
+                "  author={Vaswani, Ashish and Shazeer, Noam},\n"
+                "  title={Attention Is All You Need}, booktitle={NeurIPS}, year={2017}\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            imp = pyrun(VAULT, "import-bib", str(vault), str(bib))
+            self.assertEqual(imp.returncode, 0, imp.stdout + imp.stderr)
+            self.assertIn("added: 2", imp.stdout)
+
+            add = pyrun(VAULT, "add", str(vault), "--title", "检索增强生成综述",
+                        "--authors", "张三; 李四", "--year", "2024",
+                        "--venue", "计算机学报", "--doi", "10.1000/zh.2024")
+            self.assertEqual(add.returncode, 0, add.stdout + add.stderr)
+            self.assertIn("added:", add.stdout)
+
+            dup = pyrun(VAULT, "add", str(vault), "--title", "Different title",
+                        "--doi", "https://doi.org/10.1000/zh.2024")
+            self.assertEqual(dup.returncode, 0)
+            self.assertIn("skipped duplicate", dup.stdout)
+
+            collision = pyrun(VAULT, "add", str(vault), "--title", "Another paper",
+                              "--doi", "10.1000/other", "--key", "lewis2020rag")
+            self.assertEqual(collision.returncode, 2)
+            self.assertIn("citekey already exists", collision.stderr)
+
+            search = pyrun(VAULT, "search", str(vault), "retrieval augmented", "--json")
+            self.assertEqual(search.returncode, 0, search.stderr)
+            hits = json.loads(search.stdout)
+            self.assertEqual([h["citekey"] for h in hits], ["lewis2020rag"])
+
+            zh = pyrun(VAULT, "search", str(vault), "检索", "--json")
+            self.assertEqual(len(json.loads(zh.stdout)), 1)
+
+            status = pyrun(VAULT, "status", str(vault), "lewis2020rag", "read")
+            self.assertEqual(status.returncode, 0, status.stderr)
+            tag = pyrun(VAULT, "tag", str(vault), "lewis2020rag", "+baseline")
+            self.assertIn("baseline", tag.stdout)
+            show = pyrun(VAULT, "show", str(vault), "lewis2020rag", "--json")
+            data = json.loads(show.stdout)
+            self.assertEqual(data["status"], "read")
+            self.assertIn("baseline", data["tags"])
+
+            out = root / "out.bib"
+            export = pyrun(VAULT, "export", str(vault), "--format", "bib", "-o", str(out))
+            self.assertEqual(export.returncode, 0, export.stderr)
+            self.assertIn("@article{lewis2020rag", out.read_text(encoding="utf-8"))
+
+            lint = pyrun(VAULT, "lint", str(vault), "--json")
+            self.assertEqual(lint.returncode, 1)  # vaswani has no DOI/URL; note is a template
+            issues = json.loads(lint.stdout)["issues"]
+            self.assertTrue(any(i["code"] == "template-note" for i in issues))
+            self.assertTrue(any(i["code"] == "missing-doi-url" for i in issues))
+
+            doctor = pyrun(VAULT, "doctor", str(vault), "--json")
+            self.assertEqual(doctor.returncode, 0, doctor.stdout + doctor.stderr)
+            self.assertEqual(json.loads(doctor.stdout)["count"], 0)
+
+            digest = pyrun(VAULT, "digest", str(vault), "--days", "7")
+            self.assertEqual(digest.returncode, 0)
+            self.assertIn("Inbox queue", digest.stdout)
+
+
+class TestEvalStats(unittest.TestCase):
+    def _write_csv(self, path: Path, header: list[str], rows: list[list[str]]) -> None:
+        with path.open("w", encoding="utf-8", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(header)
+            writer.writerows(rows)
+
+    def test_summary_paired_and_mcnemar(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="eval-test-") as td:
+            root = Path(td)
+            csv_path = root / "metrics.csv"
+            self._write_csv(csv_path, ["dataset", "acc", "ours", "baseline"], [
+                ["a", "81.2", "1", "0"],
+                ["a", "82.0", "1", "1"],
+                ["a", "80.5", "0", "1"],
+                ["b", "70.1", "1", "0"],
+                ["b", "71.3", "1", "0"],
+            ])
+            summary = pyrun(EVAL, "summary", "--csv", str(csv_path), "--column", "acc", "--json")
+            self.assertEqual(summary.returncode, 0, summary.stderr)
+            data = json.loads(summary.stdout)["groups"][0]
+            self.assertEqual(data["n"], 5)
+            self.assertAlmostEqual(data["mean"], 77.02, places=2)
+            self.assertLessEqual(data["ci95_low"], data["mean"])
+            self.assertGreaterEqual(data["ci95_high"], data["mean"])
+
+            grouped = pyrun(EVAL, "summary", "--csv", str(csv_path), "--column", "acc",
+                            "--group", "dataset", "--json")
+            groups = {g["group"]: g for g in json.loads(grouped.stdout)["groups"]}
+            self.assertEqual(groups["a"]["n"], 3)
+            self.assertEqual(groups["b"]["n"], 2)
+
+            paired = pyrun(EVAL, "paired", "--csv", str(csv_path), "--a", "ours",
+                           "--b", "baseline", "--json")
+            pdata = json.loads(paired.stdout)
+            self.assertEqual(pdata["n"], 5)
+            self.assertEqual((pdata["wins"], pdata["losses"], pdata["ties"]), (3, 1, 1))
+            self.assertAlmostEqual(pdata["mean_diff"], 0.4, places=6)
+
+            mcnemar_csv = root / "binary.csv"
+            rows = [["0", "1"]] + [["1", "0"]] * 9
+            self._write_csv(mcnemar_csv, ["ours", "baseline"], rows)
+            mc = pyrun(EVAL, "mcnemar", "--csv", str(mcnemar_csv), "--a", "ours",
+                       "--b", "baseline", "--json")
+            mdata = json.loads(mc.stdout)
+            self.assertEqual((mdata["a0_b1"], mdata["a1_b0"]), (1, 9))
+            self.assertAlmostEqual(mdata["mcnemar_exact_p"], 0.021484375, places=9)
+
+    def test_rejects_missing_column(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "x.csv"
+            self._write_csv(path, ["acc"], [["1"]])
+            proc = pyrun(EVAL, "summary", "--csv", str(path), "--column", "nope")
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("column not found", proc.stderr)
 
 
 AR_TOOL = REPO / "skills" / "auto-research" / "scripts" / "auto_research.py"

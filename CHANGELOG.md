@@ -2,6 +2,32 @@
 
 本仓库遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本。
 
+## [0.4.0] - 2026-12-02
+
+### Added
+
+- 新增原创技能 `academic-writing`：顶级科研写作手册（故事脊柱、分节蓝图、句子信息流、
+  hedging 阶梯、数字与缩写、中英文写作、返修），附离线 `manuscript_lint.py`
+  （AI 腔、长句/长段、未定义缩写、空泛强调、中文病句模式、中英混排）。
+- 新增原创技能 `paper-typesetting`：LaTeX/Typst/Word/PDF 排版工程、中文期刊/学位论文格式、
+  三线表与图注、页数/匿名/camera-ready，附离线 `preflight.py`（引用/标签/图片/bib/日志/
+  PDF 页数与元数据/字体嵌入）与可编译 LaTeX/Typst 脚手架。
+- 新增原创技能 `research-thinking`：问题框架（FINER/缺口/伪缺口）、可证伪假设与竞争假设、
+  Toulmin 论证与 warrant、因果推断（DAG/混杂/泄漏/shortcut）、决策与 kill criteria、红队、
+  AI/LLM 研究推理陷阱。
+- 新增原创技能 `literature-vault`：本地文献大仓库（SQLite + BibTeX + 8 问笔记），附离线
+  `lit_vault.py`：init/import-bib/add/search/note/reindex/status/tag/cite/export/stats/
+  lint/dedupe/digest/doctor；支持中英文检索、DOI/题名去重、证据矩阵与周报。
+- 新增原创技能 `ai-research`：AI/LLM 实验与评测严谨性（run manifest、评测协议、污染、
+  LLM-as-judge 偏差、统计、复现、论文精读），附离线 `eval_stats.py`
+  （bootstrap CI、配对差值、sign test、McNemar 精确检验）与 RUN_MANIFEST/EVAL_PROTOCOL/MODEL_CARD 模板。
+- 新增 `docs/research-suite.md`：五件套的设计、工具用法、组合流水线与质量门禁。
+- 技能总数 17 → 22；新增 `research` 预设（科研主线 12 个）；`minimal` 加入 literature-vault 与
+  research-thinking（9 个）；`writing` 加入 academic-writing 与 paper-typesetting（11 个）。
+- `research-stack` 路由表加入五个新技能与两条新流水线（文献仓库驱动、写作/排版冲刺）；
+  `docs/usage.md` 扩为七条流水线。
+- 新增 9 个测试（写作/排版/文献库/评测统计 CLI 与内容完整性）；测试总数 69 → 78。
+
 ## [0.3.0] - 2026-11-24
 
 ### Added

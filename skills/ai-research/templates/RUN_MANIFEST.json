@@ -1,0 +1,50 @@
+{
+  "run_id": "2026-12-02T13-40-00_model-task-v1",
+  "git_commit": "0000000",
+  "config_hash": "sha256:UNSET",
+  "model": {
+    "name": "organization/model-name",
+    "revision": "main@2026-12-01",
+    "dtype": "bf16"
+  },
+  "data": {
+    "train": "path-or-uri/train.jsonl",
+    "sha256": "UNSET",
+    "split": "v1"
+  },
+  "method": {
+    "type": "full-finetune",
+    "notes": "describe the single change under test"
+  },
+  "optim": {
+    "lr": 0.0002,
+    "batch": 128,
+    "steps": 2000,
+    "warmup": 100,
+    "scheduler": "cosine"
+  },
+  "hardware": {
+    "gpu": "A100-80G x4",
+    "hours": 6.5
+  },
+  "seeds": [0, 1, 2, 3, 4],
+  "eval": {
+    "benchmarks": ["benchmark-a", "benchmark-b"],
+    "protocol": "EVAL_PROTOCOL.md",
+    "decoding": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 512
+    }
+  },
+  "artifacts": {
+    "checkpoint": "runs/.../checkpoint",
+    "logs": "runs/.../logs",
+    "metrics": "runs/.../metrics.csv"
+  },
+  "cost": {
+    "gpu_hours": 26,
+    "usd_estimate": 52
+  },
+  "status": "completed"
+}

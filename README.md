@@ -4,7 +4,9 @@
 
 [![validate](https://github.com/hhxpoint/research/actions/workflows/validate.yml/badge.svg)](https://github.com/hhxpoint/research/actions/workflows/validate.yml)
 
-- **17 个 DSH 技能**：5 件套论文流水线（ARS）+ 4 个写作/引用/图表/顶会模板（K-Dense）+ 3 个文献/实验技能（ARIS）+ 中文写作 + 指标迭代循环 + 自主科研状态机 `auto-research` + 研究手艺手册 `research-craft` + 原创科研路由技能。
+- **22 个 DSH 技能**：5 件套论文流水线（ARS）+ 4 个写作/引用/图表/顶会模板（K-Dense）+ 3 个文献/实验技能（ARIS）+ 中文写作 + 指标迭代循环 + 自主科研状态机 `auto-research` + 研究手艺手册 `research-craft` + 科研写作、排版、思考、文献仓库、AI 实验评测五件原创强化技能 + 原创科研路由技能。
+- **可执行的离线工具**：技能不只是提示词。`auto_research.py`（状态机门禁）、`lit_vault.py`（本地文献库）、
+  `manuscript_lint.py`（语言体检）、`preflight.py`（投稿前检查）、`eval_stats.py`（bootstrap/McNemar）全部标准库、离线可跑。
 - **离线、可校验的安装器**：不依赖网络；所有文件带 sha256；安装前校验、安装时备份、失败回滚、原子替换。
 - **明确的边界**：固定上游 commit、许可证分级（MIT / CC BY-NC 4.0）、DSH 技能规范实测文档。
 - **调研留档**：两份生态调研报告，解释为什么选这些、放弃了哪些。
@@ -21,7 +23,7 @@
 # 1) 体检（检查 Python / 锁文件 / 归档 / DSH 目录）
 python tools\dsh_skills.py doctor
 
-# 2) 安装全部 17 个技能（有备份与回滚）
+# 2) 安装全部 22 个技能（有备份与回滚）
 python tools\dsh_skills.py install --mode full
 
 # 3) 校验安装结果（逐文件 sha256 + frontmatter 规则）
@@ -53,7 +55,7 @@ python3 tools/dsh_skills.py install --mode full
 
 | 技能 | 来源 | 许可证 | 用途 |
 |---|---|---|---|
-| `research-stack` | 本仓库原创 | MIT | 科研总入口：按任务路由到其余技能 + 四条推荐流水线 |
+| `research-stack` | 本仓库原创 | MIT | 科研总入口：按任务路由到其余技能 + 七条推荐流水线 |
 | `academic-paper` | ARS | CC BY-NC 4.0 | 12-agent 论文写作流水线，11 模式（含 citation-check / rebuttal-audit） |
 | `academic-paper-reviewer` | ARS | CC BY-NC 4.0 | 5 席位审稿面板（full / re-review / methodology / calibration） |
 | `academic-pipeline` | ARS | CC BY-NC 4.0 | 10 阶段总编排，含 Stage 2.5/4.5 诚信闸门 |
@@ -65,6 +67,11 @@ python3 tools/dsh_skills.py install --mode full
 | `venue-templates` | K-Dense | MIT + 内含 LPPL 1.3 资产 | Nature/Science/Cell/NeurIPS/PLOS/NIH/NSF 模板与格式规则 |
 | `auto-research` | 本仓库原创 | MIT | 自主科研状态机：选题→文献→实验→写作→审稿→定稿，带代码级门禁与证据审计 |
 | `research-craft` | 本仓库原创 | MIT | 研究手艺手册：作图、写作、实验设计、实验观察、现象理解（从高星科研技能中提炼） |
+| `academic-writing` | 本仓库原创 | MIT | 顶级科研写作：故事脊柱、摘要/引言/方法/结果、句子级清晰度、中英文、返修 + `manuscript_lint.py` |
+| `paper-typesetting` | 本仓库原创 | MIT | LaTeX/Typst/Word/PDF 排版、中文格式、图表版式、投稿前检查 + `preflight.py` |
+| `research-thinking` | 本仓库原创 | MIT | 科研思考：问题框架、可证伪假设、论证/warrant、因果、决策、红队、AI 推理陷阱 |
+| `literature-vault` | 本仓库原创 | MIT | 本地文献大仓库：SQLite + BibTeX + 结构化笔记 + 检索/去重/状态/证据矩阵/周报 + `lit_vault.py` |
+| `ai-research` | 本仓库原创 | MIT | AI/LLM 实验与评测：run manifest、协议、污染、judge 偏差、统计、复现 + `eval_stats.py` |
 | `research-lit` | ARIS | MIT | 找论文、related work、文献精读 |
 | `experiment-plan` | ARIS | MIT | claim-driven 实验计划：消融矩阵、评估协议、算力预算 |
 | `analyze-results` | ARIS | MIT | 实验结果统计、对比表、趋势与下一步实验 |
@@ -75,9 +82,10 @@ python3 tools/dsh_skills.py install --mode full
 
 | 预设 | 内容 | 适用 |
 |---|---|---|
-| `minimal` | research-stack + auto-research + research-lit + scientific-writing + citation-management + research-writing-skill | 日常读写与课题推进，占用量小 |
-| `writing` | 写作与审稿相关 9 个（含 ARS 写作/审稿/编排） | 论文冲刺 |
-| `full` | 全部 17 个（默认） | 全功能 |
+| `minimal` | research-stack + auto-research + research-craft + research-lit + scientific-writing + citation-management + research-writing-skill + literature-vault + research-thinking（9 个） | 日常读写与课题推进，占用量小 |
+| `writing` | 写作、排版与审稿相关 11 个（含 ARS 写作/审稿/编排） | 论文冲刺 |
+| `research` | 科研主线 12 个：路由、思考、文献仓库、检索、实验计划/分析、craft、AI 评测、写作、排版、引用、可视化 | 完整课题推进 |
+| `full` | 全部 22 个（默认） | 全功能 |
 
 ```powershell
 python tools\dsh_skills.py install --mode minimal
@@ -98,6 +106,34 @@ python tools\dsh_skills.py install --mode full --exclude sr-screener,scientific-
 - `phenomenon-understanding.md`：观察/解释分离、替代解释、探针、claim 强度。
 
 与 `auto-research` 阶段绑定，详见 [docs/research-craft.md](docs/research-craft.md)。
+
+## Research Suite v0.4（写作 / 排版 / 思考 / 文献仓库 / AI 评测）
+
+v0.4.0 新增五个原创技能，每个都带可执行工具，不是纯提示词：
+
+| 方向 | 技能 | 工具 | 一句话 |
+|---|---|---|---|
+| 科研写作 | `academic-writing` | `manuscript_lint.py` | 结构、句子、摘要、返修；检查 AI 腔/长句/未定义缩写 |
+| 排版 | `paper-typesetting` | `preflight.py` + LaTeX/Typst 脚手架 | 官方模板落地、中文格式、图表版式、投稿前机械检查 |
+| 思考 | `research-thinking` | 无（方法手册） | 问题框架、可证伪假设、论证 warrant、因果、决策、红队 |
+| 文献大仓库 | `literature-vault` | `lit_vault.py` | SQLite + BibTeX + 笔记：导入/去重/检索/状态/证据矩阵/周报 |
+| AI 研究 | `ai-research` | `eval_stats.py` + 模板 | 实验 manifest、评测协议、污染/judge 偏差、bootstrap/McNemar、复现 |
+
+```powershell
+# 文献库：导入 → 检索 → 精读 → 状态 → 导出
+python skills\literature-vault\scripts\lit_vault.py init D:\research\lit-vault
+python skills\literature-vault\scripts\lit_vault.py import-bib D:\research\lit-vault refs.bib
+python skills\literature-vault\scripts\lit_vault.py search D:\research\lit-vault "retrieval augmented"
+
+# 写作体检 / 排版预检
+python skills\academic-writing\scripts\manuscript_lint.py paper.md --strict
+python skills\paper-typesetting\scripts\preflight.py paper\ --main main.tex --max-pages 9 --anonymous
+
+# 评测统计
+python skills\ai-research\scripts\eval_stats.py paired --csv results.csv --a ours --b baseline
+```
+
+详见 [docs/research-suite.md](docs/research-suite.md)。
 
 ## Auto Research（自主科研状态机）
 
@@ -159,6 +195,11 @@ research/
 │  ├─ research-stack/           原创科研路由技能
 │  ├─ auto-research/            原创自主科研状态机（SKILL.md + scripts/auto_research.py + templates/）
 │  ├─ research-craft/           原创研究手艺手册（SKILL.md + references/ 五册：图/写作/设计/观察/理解）
+│  ├─ academic-writing/         原创写作手册 + scripts/manuscript_lint.py + templates/
+│  ├─ paper-typesetting/        原创排版手册 + scripts/preflight.py + assets/（LaTeX/Typst 脚手架）
+│  ├─ research-thinking/        原创科研思考手册（问题/假设/论证/因果/决策/AI 推理）
+│  ├─ literature-vault/         原创文献大仓库 + scripts/lit_vault.py + templates/
+│  ├─ ai-research/              原创 AI 实验与评测 + scripts/eval_stats.py + templates/
 │  ├─ autoresearch/             uditgoenka 适配版（含 14 个子命令协议）
 │  ├─ research-lit/ experiment-plan/ analyze-results/       ARIS
 │  ├─ scientific-writing/ citation-management/
@@ -195,6 +236,7 @@ research/
 
 - [Auto Research](docs/auto-research.md)：自主科研状态机、门禁、自动模式与人工检查点。
 - [Research Craft](docs/research-craft.md)：从高星科研技能提炼的作图/写作/实验/观察/理解规则。
+- [Research Suite](docs/research-suite.md)：写作/排版/思考/文献仓库/AI 评测五件套与工具用法。
 - [安装与运维](docs/install.md)：`DSH_HOME` 自定义、备份恢复、卸载、常见问题。
 - [使用指南](docs/usage.md)：顶会投稿 / 中文期刊 / 系统综述 / 指标迭代四条流水线与提示词示例。
 - [DSH 技能规范](docs/dsh-skill-spec.md)：技能目录、frontmatter 规则、静默失败原因、移植检查表。

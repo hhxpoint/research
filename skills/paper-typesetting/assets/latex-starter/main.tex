@@ -1,0 +1,99 @@
+% Minimal paper starter for the DSH `paper-typesetting` skill.
+% Compile: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{subcaption}
+\usepackage[numbers]{natbib}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\sisetup{detect-all}
+\newcommand{\ours}{OurMethod}
+
+\title{Paper Title: A Specific Mechanism for a Specific Task}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+One sentence of background. One sentence naming the specific gap in the strongest prior work.
+One or two sentences describing the mechanism-level idea. One or two sentences reporting the
+key numbers against the strongest baseline, with uncertainty. One sentence on scope or boundary.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+State the problem and why it matters with concrete evidence, not broad claims. Identify the
+specific gap in the strongest prior work. State the insight in one sentence. Summarize the
+approach and the evidence. Then list 2--3 checkable contributions.
+
+\begin{itemize}
+  \item We show that \ldots{} under \ldots{}, supported by \ldots{}.
+  \item We introduce \ldots{}, which improves \ldots{} by \ldots{} over \ldots{}.
+\end{itemize}
+
+\section{Method}
+\label{sec:method}
+
+Define the problem, notation, and assumptions. Describe each component with its motivation,
+definition, and implementation detail. Report training budget, hyperparameters, seeds, and
+hardware in \cref{sec:experiments} or the appendix.
+
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Setup.} Datasets, splits, baselines, metrics, evaluation protocol, compute budget,
+and number of seeds.
+
+\paragraph{Main results.} See \cref{tab:main}. State the conclusion first, then the numbers.
+
+\begin{table}[t]
+  \centering
+  \caption{Main results. $\pm$ is the 95\% confidence interval over five seeds.
+  Best baseline is underlined; ours is in bold.}
+  \label{tab:main}
+  \begin{tabular}{l S[table-format=2.1] S[table-format=1.1]}
+    \toprule
+    Method & {Accuracy (\%)} & {Latency (ms)} \\
+    \midrule
+    Baseline & 81.2 & 12.4 \\
+    \ours    & \bfseries 83.3 & 12.9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Related Work}
+\label{sec:related}
+
+Organize by problem or mechanism, not chronologically. For each cluster, state what it does,
+how it differs from this work, and why the difference matters. Cite the closest prior work,
+for example \citet{example2024}.
+
+\section{Limitations}
+\label{sec:limitations}
+
+State concrete boundary conditions: data distribution, scale, language, compute, and evaluation
+protocol. For each limitation, say what evidence would overturn the main claim.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+One sentence on the contribution and its evidence, one on the implication, one on the boundary.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

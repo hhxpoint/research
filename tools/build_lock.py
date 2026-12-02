@@ -132,6 +132,11 @@ SKILL_SPECS = {
     "research-stack": ("local", "meta", "copy"),
     "auto-research": ("local", "auto-research", "copy"),
     "research-craft": ("local", "methodology", "copy"),
+    "academic-writing": ("local", "paper-writing", "copy"),
+    "paper-typesetting": ("local", "typesetting", "copy"),
+    "research-thinking": ("local", "methodology", "copy"),
+    "literature-vault": ("local", "literature", "copy"),
+    "ai-research": ("local", "ai-research", "copy"),
 }
 
 ARS_SKILLS = [n for n, s in SKILL_SPECS.items() if s[0] == "ars"]
@@ -146,6 +151,8 @@ PRESETS = {
         "scientific-writing",
         "citation-management",
         "research-writing-skill",
+        "literature-vault",
+        "research-thinking",
     ],
     "writing": [
         "research-stack",
@@ -157,6 +164,22 @@ PRESETS = {
         "citation-management",
         "scientific-visualization",
         "venue-templates",
+        "academic-writing",
+        "paper-typesetting",
+    ],
+    "research": [
+        "research-stack",
+        "research-thinking",
+        "literature-vault",
+        "research-lit",
+        "experiment-plan",
+        "analyze-results",
+        "research-craft",
+        "ai-research",
+        "academic-writing",
+        "paper-typesetting",
+        "citation-management",
+        "scientific-visualization",
     ],
     "full": sorted(SKILL_SPECS),
 }
