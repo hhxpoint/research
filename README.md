@@ -205,6 +205,15 @@ research/
 
 ---
 
+<!-- project-chart:start -->
+
+## Project Composition
+
+<a href="assets/project-composition.svg"><img src="assets/project-composition.svg" alt="File type composition of hhxpoint/research" width="100%"></a>
+
+<sub>239 files by type · snapshot 2026-12-02</sub>
+<!-- project-chart:end -->
+
 ## 许可证
 
 - 本仓库原创部分：[MIT](LICENSE)。
@@ -219,11 +228,3 @@ research/
 - CI 会检查：`build_lock.py --check`、`selftest`、单元测试、临时目录安装与校验。
 - 问题反馈：在本仓库开 issue；第三方技能内容问题请同时反馈上游并注明 commit。
 
-<!-- project-chart:start -->
-
-## Project Composition
-
-<a href="assets/project-composition.svg"><img src="assets/project-composition.svg" alt="File type composition of hhxpoint/research" width="100%"></a>
-
-<sub>239 files by type · snapshot 2026-12-02</sub>
-<!-- project-chart:end -->
